@@ -204,7 +204,7 @@ for rr_dag=1:3
     for ll=1:N_nets
     
         idx_net_box=group_num==rsn_rank_ord_idx(ll);
-        jtrend_label_rr(:,idx_net_box)=rsn_rank_ranges(ll,rr_dag);
+        jtrend_label_rr(:,idx_net_box)=rsn_rank_ranges(rsn_rank_ord_idx(ll),rr_dag);
         rank_within_curr_net=mean(asym_rank_all_nozeroDeg(:,idx_net_box));
         [~,ord_within_curr_net_idx]=sort(rank_within_curr_net,'ascend');
         idx_net_sort=find(idx_net_box);
@@ -338,6 +338,21 @@ for rr=1:3
     g=jtrend_label(:,:,rr);
     jttrend([data(:),g(:)])
     
+end
+
+%% Compare with Page test
+for rr = 1:3
+
+    data = jtrend_ranking(:,:,rr);
+    g    = jtrend_label(:,:,rr);
+
+    [L, pValue, direction, details] = pageTest(data, g);
+
+    fprintf('\n===== Range %d =====\n', rr);
+    fprintf('Page L = %.4f\n', L);
+    fprintf('p-value = %.6g\n', pValue);
+    fprintf('Direction = %s\n', direction);
+
 end
 
 %% compare number of removed cycles null vs true model
